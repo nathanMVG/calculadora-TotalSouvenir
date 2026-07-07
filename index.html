@@ -29,7 +29,17 @@ Exemplo:
 3 Chaveiro por 30
 5 Copo por 25"></textarea>
 
-    <button id="calculateBtn">Calcular Total</button>
+    <div class="buttons">
+
+        <button id="calculateBtn">
+            💰 Calcular Total
+        </button>
+
+        <button id="clearBtn" class="clear-btn">
+            🗑️ Limpar
+        </button>
+
+    </div>
 
     <div class="results">
 
@@ -57,10 +67,15 @@ Exemplo:
 
 <script>
 const calculateBtn = document.getElementById("calculateBtn");
+const clearBtn = document.getElementById("clearBtn");
+const textInput = document.getElementById("textInput");
+const totalElement = document.getElementById("total");
+const differentItemsElement = document.getElementById("differentItems");
+const ignoredLinesElement = document.getElementById("ignoredLines");
 
 calculateBtn.addEventListener("click", () => {
 
-    const text = document.getElementById("textInput").value;
+    const text = textInput.value;
 
     let total = 0;
     let differentItems = 0;
@@ -106,18 +121,28 @@ calculateBtn.addEventListener("click", () => {
 
     });
 
-    document.getElementById("total").textContent =
-        total.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
+    totalElement.textContent = total.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
 
-    document.getElementById("differentItems").textContent = differentItems;
+    differentItemsElement.textContent = differentItems;
 
-    document.getElementById("ignoredLines").textContent =
-        ignoredLines.length
-            ? ignoredLines.join("\n")
-            : "Nenhuma";
+    ignoredLinesElement.textContent = ignoredLines.length
+        ? ignoredLines.join("\n")
+        : "Nenhuma";
+
+});
+
+clearBtn.addEventListener("click", () => {
+
+    textInput.value = "";
+
+    totalElement.textContent = "R$ 0,00";
+    differentItemsElement.textContent = "0";
+    ignoredLinesElement.textContent = "Nenhuma";
+
+    textInput.focus();
 
 });
 </script>
