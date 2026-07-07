@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Total Souvenir</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div class="icon">💰</div>
+
+        <div>
+            <h1>Calculadora Total Souvenir</h1>
+        </div>
+
+    </div>
+
+    <textarea
+        id="textInput"
+        placeholder="Cole sua lista aqui...
+
+Exemplo:
+10 Imã por 15
+3 Chaveiro por 30
+5 Copo por 25"></textarea>
+
+    <button id="calculateBtn">Calcular Total</button>
+
+    <div class="results">
+
+        <div class="info">
+
+            <div class="card">
+                <h3>💰 Total vendido</h3>
+                <span id="total">R$ 0,00</span>
+            </div>
+
+            <div class="card">
+                <h3>📦 Itens diferentes</h3>
+                <span id="differentItems">0</span>
+            </div>
+
+        </div>
+
+        <h2>Linhas ignoradas</h2>
+
+        <pre id="ignoredLines">Nenhuma</pre>
+
+    </div>
+
+</div>
+
+<script>
+const calculateBtn = document.getElementById("calculateBtn");
+
+calculateBtn.addEventListener("click", () => {
+
+    const text = document.getElementById("textInput").value;
+
+    let total = 0;
+    let differentItems = 0;
+    let ignoredLines = [];
+
+    text.split("\n").forEach((line, index) => {
+
+        const originalLine = line;
+        line = line.trim();
+
+        if (!line) {
+            ignoredLines.push(`Linha ${index + 1}: ${originalLine}`);
+            return;
+        }
+
+        const parts = line.toLowerCase().split("por");
+
+        if (parts.length !== 2) {
+            ignoredLines.push(`Linha ${index + 1}: ${originalLine}`);
+            return;
+        }
+
+        const left = parts[0].trim();
+        const right = parts[1].trim();
+
+        const leftParts = left.split(/\s+/);
+
+        if (!leftParts.length) {
+            ignoredLines.push(`Linha ${index + 1}: ${originalLine}`);
+            return;
+        }
+
+        const quantity = parseInt(leftParts[0]);
+        const price = parseInt(right);
+
+        if (isNaN(quantity) || isNaN(price)) {
+            ignoredLines.push(`Linha ${index + 1}: ${originalLine}`);
+            return;
+        }
+
+        total += quantity * price;
+        differentItems++;
+
+    });
+
+    document.getElementById("total").textContent =
+        total.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+    document.getElementById("differentItems").textContent = differentItems;
+
+    document.getElementById("ignoredLines").textContent =
+        ignoredLines.length
+            ? ignoredLines.join("\n")
+            : "Nenhuma";
+
+});
+</script>
+
+</body>
+</html>
